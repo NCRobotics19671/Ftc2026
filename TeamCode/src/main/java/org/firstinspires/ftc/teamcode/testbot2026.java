@@ -104,8 +104,8 @@ public class testbot2026 extends OpMode
         // Reverse the right side motors
         // Reverse left motors if you are using NeveRests
 
-        motorFrontRight.setDirection(DcMotorSimple.Direction.REVERSE);
-
+        motorBackLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        motorFrontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
         Arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         // Tell the driver that initialization is complete.
         telemetry.addData("Status", "Initialized");
@@ -149,9 +149,9 @@ public class testbot2026 extends OpMode
         double frontRightPower = (y - x - rx) / denominator;
         double backRightPower = (y + x - rx) / denominator;
 
-        motorFrontLeft.setPower(-frontLeftPower);
-        motorBackLeft.setPower(-backLeftPower);
-        motorFrontRight.setPower(-frontRightPower);
+        motorFrontLeft.setPower(frontLeftPower);
+        motorBackLeft.setPower(backLeftPower);
+        motorFrontRight.setPower(frontRightPower);
         motorBackRight.setPower(backRightPower);
 
         YawPitchRollAngles orientation = imu.getRobotYawPitchRollAngles();
